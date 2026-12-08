@@ -1,0 +1,132 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background: #f1f5f9;
+}
+
+/* ===== Cabeçalho e navegação ===== */
+header {
+  background: #1e3a5f;
+  color: #fff;
+  padding: 24px 16px 0;
+  text-align: center;
+}
+
+header h1 { margin: 0; font-size: 2.2rem; }
+header > p { margin: 4px 0 16px; color: #cbd5e1; }   /* seletor filho direto */
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+nav a {                                  /* seletor descendente */
+  display: block;
+  padding: 12px 18px;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a:hover { background: #2f5d94; }
+
+/* ===== Conteúdo ===== */
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+section > h2 { margin-top: 0; color: #1e3a5f; }   /* seletor filho direto */
+section > p { color: #475569; }                    /* seletor filho direto */
+
+section img { max-width: 100%; height: auto; border-radius: 8px; }
+
+section ul { padding-left: 20px; }                 /* seletor descendente */
+section li::marker { color: #2f80ed; }
+
+/* ===== Tabela ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+caption { text-align: left; font-weight: bold; padding-bottom: 8px; }
+
+th, td { padding: 10px 12px; border: 1px solid #cbd5e1; text-align: left; }
+th { background: #1e3a5f; color: #fff; }
+tr:nth-child(even) td { background: #f8fafc; }
+tr:hover td { background: #e0f2fe; }
+
+/* ===== Formulários ===== */
+form {
+  display: grid;
+  gap: 8px;
+  max-width: 460px;
+}
+
+label { font-weight: 600; }
+
+input, select {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #2f80ed;
+  border-color: #2f80ed;
+}
+
+/* ===== Botões ===== */
+button {
+  margin-top: 8px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #2f80ed;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover { background: #1c64c4; }
+
+/* ===== Mensagens ===== */
+#mensagem { font-weight: bold; }
+.erro { color: #b91c1c; background: #fee2e2; padding: 10px; border-radius: 6px; }
+.sucesso { color: #166534; background: #dcfce7; padding: 10px; border-radius: 6px; }
+
+/* ===== Rodapé ===== */
+footer {
+  text-align: center;
+  padding: 16px;
+  background: #1e3a5f;
+  color: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+  th, td { padding: 6px; font-size: 0.9rem; }
+}
+tr[hidden] { display: none; }
+button[hidden] { display: none; }

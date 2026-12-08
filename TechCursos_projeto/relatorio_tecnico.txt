@@ -1,0 +1,51 @@
+RELATÓRIO TÉCNICO - DESENVOLVIMENTO WEB
+Projeto: TechCursos - Plataforma de Cursos e Eventos de Tecnologia
+Aluno(a): ____________________________   Data: ___/___/______
+
+1. FLUXO CLIENTE-SERVIDOR
+
+Ao digitar uma URL (por exemplo, https://www.techcursos.com.br/index.html),
+o navegador (cliente) a decompõe em protocolo (https), domínio
+(www.techcursos.com.br) e caminho do recurso (/index.html).
+
+a) Localização: o navegador consulta o serviço DNS, que traduz o nome de
+domínio no endereço IP do servidor web. Em seguida, abre uma conexão TCP com
+esse IP (porta 80 para HTTP ou 443 para HTTPS, neste caso após o handshake TLS).
+
+b) Requisição HTTP: pela conexão, o cliente envia uma mensagem como:
+    GET /index.html HTTP/1.1
+    Host: www.techcursos.com.br
+    (além de cabeçalhos como User-Agent e Accept)
+O método GET indica que o cliente deseja obter um recurso.
+
+c) Resposta HTTP: o servidor localiza o arquivo e responde com uma linha de
+status (HTTP/1.1 200 OK), cabeçalhos (como Content-Type: text/html) e, no
+corpo, o conteúdo do index.html. Se o arquivo não existisse, a resposta seria
+404 Not Found.
+
+d) Recursos adicionais: ao interpretar o HTML, o navegador encontra as
+referências a estilo.css e script.js e faz novas requisições GET para cada
+um, recebendo novas respostas. Depois, aplica o CSS, executa o JavaScript e
+renderiza a página. Os dois formulários seguem a mesma lógica: o de busca usa
+GET (parâmetros na URL, ex.: index.html?q=javascript&categoria=web) e o de
+inscrição usa POST (dados no corpo da requisição, fora da URL, por isso mais
+adequado a dados pessoais e senhas).
+
+2. PERSISTÊNCIA DE DADOS NO NAVEGADOR
+
+O protocolo HTTP é sem estado (stateless): cada requisição é independente e
+o servidor não "lembra" quem fez a anterior. Para simular a manutenção de
+sessão do aluno, o projeto usa o localStorage do navegador.
+
+Quando o cadastro é preenchido e a idade informada é maior ou igual a 16, o
+script.js grava o nome do aluno com localStorage.setItem("nomeAluno", nome).
+Ao recarregar ou reabrir a página, o script lê o valor com
+localStorage.getItem("nomeAluno") e exibe "Sessão ativa: olá, <nome>!",
+mostrando que o navegador "lembra" o aluno sem nova digitação.
+
+Características: o localStorage guarda os dados no próprio navegador do
+usuário, não é enviado automaticamente ao servidor (diferente dos cookies, que
+viajam em cada requisição) e não expira sozinho. Por isso é uma simulação: em
+um sistema real, a sessão seria controlada pelo servidor, com identificador de
+sessão em cookie seguro (HttpOnly/Secure), e nunca se guardariam senhas no
+armazenamento do navegador.

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechCursos - Plataforma de Cursos e Eventos de Tecnologia</title>
+  <!-- Toda a formatação está no CSS externo (sem estilos inline) -->
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <header>
+    <h1>TechCursos</h1>
+    <p>Plataforma de Cursos e Eventos de Tecnologia</p>
+    <p id="saudacao"></p>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#beneficios">Benefícios</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#busca">Buscar cursos</a></li>
+        <li><a href="#inscricao">Inscrição</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="sobre">
+      <h2>Aprenda tecnologia na prática</h2>
+      <p>A TechCursos reúne cursos e eventos de programação, redes, dados e segurança, ministrados por profissionais do mercado.</p>
+      <p>Nossos cursos combinam teoria e projetos reais para que você construa um portfólio desde as primeiras aulas.</p>
+      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='220' viewBox='0 0 600 220'%3E%3Crect width='600' height='220' rx='12' fill='%231e3a5f'/%3E%3Ctext x='40' y='95' font-family='monospace' font-size='42' fill='%2338bdf8'%3E%26lt;/%26gt; code%3C/text%3E%3Ctext x='40' y='150' font-family='sans-serif' font-size='22' fill='%23e2e8f0'%3EAprenda. Pratique. Evolua.%3C/text%3E%3C/svg%3E"
+           alt="Banner da plataforma com o texto 'Aprenda. Pratique. Evolua.' e o símbolo de código">
+    </section>
+
+    <section id="beneficios">
+      <h2>Benefícios</h2>
+      <ul>
+        <li>Aulas ao vivo e gravadas</li>
+        <li>Certificado de conclusão</li>
+        <li>Projetos práticos com mentoria</li>
+        <li>Comunidade exclusiva de alunos</li>
+        <li>Eventos e workshops mensais</li>
+      </ul>
+    </section>
+
+    <section id="planos">
+      <h2>Planos e Cronograma</h2>
+      <table>
+        <caption>Planos disponíveis</caption>
+        <tr>
+          <th>Plano</th>
+          <th>Curso</th>
+          <th>Categoria</th>
+          <th>Início</th>
+          <th>Valor</th>
+        </tr>
+        <tr>
+          <td>Básico</td>
+          <td>Introdução ao HTML e CSS</td>
+          <td>Web</td>
+          <td>10/02/2027</td>
+          <td>R$ 99,00</td>
+        </tr>
+        <tr>
+          <td>Intermediário</td>
+          <td>JavaScript Essencial</td>
+          <td>Web</td>
+          <td>17/02/2027</td>
+          <td>R$ 199,00</td>
+        </tr>
+        <tr>
+          <td>Avançado</td>
+          <td>Desenvolvimento Web Full Stack</td>
+          <td>Web</td>
+          <td>03/03/2027</td>
+          <td>R$ 399,00</td>
+        </tr>
+        <tr>
+          <td>Básico</td>
+          <td>Análise de Dados com Python</td>
+          <td>Dados</td>
+          <td>24/02/2027</td>
+          <td>R$ 149,00</td>
+        </tr>
+        <tr>
+          <td>Intermediário</td>
+          <td>Redes de Computadores</td>
+          <td>Redes</td>
+          <td>10/03/2027</td>
+          <td>R$ 249,00</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="busca">
+      <h2>Buscar cursos</h2>
+      <p>Filtre os cursos por nome e categoria.</p>
+
+      <!--
+        FORMULÁRIO (a): método GET.
+        Os dados do filtro são enviados na própria URL, por exemplo:
+        index.html?q=javascript&categoria=web
+        Isso é adequado para buscas: a URL pode ser favoritada, compartilhada
+        e os dados não são sigilosos nem alteram nada no servidor.
+      -->
+      <form id="form-busca" action="index.html" method="get">
+        <label for="q">Nome do curso</label>
+        <input type="text" id="q" name="q" placeholder="Ex.: JavaScript">
+
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+          <option value="">Todas</option>
+          <option value="web">Web</option>
+          <option value="dados">Dados</option>
+          <option value="redes">Redes</option>
+        </select>
+
+        <button type="submit">Buscar</button>
+      </form>
+      <p id="resultado-busca"></p>
+      <p><a href="index.html#planos">Limpar filtro</a></p>
+    </section>
+
+    <section id="inscricao">
+      <h2>Inscrição de aluno</h2>
+
+      <!--
+        FORMULÁRIO (b): método POST.
+        Por que dados pessoais e senhas NÃO devem trafegar via GET:
+        1) No GET os dados vão na URL (query string), ficando visíveis na barra
+           de endereço, no histórico do navegador, em favoritos e em logs de
+           servidores e proxies.
+        2) A URL pode ser compartilhada ou copiada, expondo nome, e-mail e senha.
+        3) URLs têm limite de tamanho e são reenviadas facilmente (cache/atalhos).
+        No POST os dados vão no CORPO da requisição HTTP, fora da URL, não ficam
+        no histórico e são apropriados para operações que criam/alteram dados.
+        (Em produção, ainda seria obrigatório usar HTTPS para criptografar.)
+      -->
+      <form id="form-inscricao" action="/inscricao" method="post">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="idade">Idade</label>
+        <input type="number" id="idade" name="idade" min="0" max="120" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" minlength="6" required>
+
+        <button type="submit">Inscrever-se</button>
+      </form>
+
+      <p id="mensagem" role="alert"></p>
+      <p id="sessao"></p>
+      <button type="button" id="btn-sair" hidden>Sair (encerrar sessão)</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TechCursos - Protótipo acadêmico de Desenvolvimento Web</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
